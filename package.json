@@ -1,0 +1,25 @@
+{
+  "name": "qlcv-enterprise",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hệ thống Quản lý Công việc Doanh nghiệp (Web App - React/TypeScript + Node.js/PostgreSQL)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c blue,green \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "db:generate": "npm --workspace=backend run db:generate",
+    "db:migrate": "npm --workspace=backend run db:migrate",
+    "db:seed": "npm --workspace=backend run db:seed",
+    "typecheck": "npm --workspace=backend run typecheck && npm --workspace=frontend run typecheck",
+    "lint": "npm --workspace=backend run lint && npm --workspace=frontend run lint",
+    "test": "npm --workspace=backend run test",
+    "build": "npm --workspace=backend run build && npm --workspace=frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}
